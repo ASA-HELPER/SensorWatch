@@ -1,0 +1,19 @@
+.alerts-feed-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+ul {
+  list-style: none;
+  gap: 10px;
+  width: 100%;
+}
+
+.cellStyle {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  color: #000;
+}

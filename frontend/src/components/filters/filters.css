@@ -1,0 +1,25 @@
+.filters-container {
+  background-color: #a9a9a9;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border: 1px solid #2f4f4f;
+  border-radius: 5px;
+}
+
+.filter-input {
+  padding: 10px;
+  background-color: #2f4f4f;
+}
+
+.select-option {
+  max-width: max-content;
+}
+
+@media screen and (max-width: 1024px) {
+  .filters-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
