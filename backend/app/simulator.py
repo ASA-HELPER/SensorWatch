@@ -43,6 +43,7 @@ async def start_simulation():
 
             print(f"[{datetime.now(timezone.utc)}] Sensor-{sensor} reading inserted: T={temp:.2f}, P={pressure:.2f}, F={flow:.2f}")
             await manager.broadcast({
+                "type": "reading",
                 "sensor_id": sensor,
                 "temperature": temp,
                 "pressure": pressure,

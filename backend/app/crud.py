@@ -2,6 +2,8 @@ from sqlalchemy.orm import Session
 from . import models, schemas
 from datetime import datetime,timezone
 from .config import TEMP_THRESHOLD, PRESSURE_THRESHOLD, FLOW_THRESHOLD
+from .websocket_manager import manager
+import asyncio
 
 def get_sensors(db: Session):
     return db.query(models.Sensor).all()
@@ -71,6 +73,18 @@ def create_alert(db: Session, sensor_id: int, metric: str, value: float,severity
     db.add(alert)
     db.commit()
     db.refresh(alert)
+
+    asyncio.create_task(
+        manager.broadcast({
+            "type": "alert",
+            "sensor_id": sensor_id,
+            "metric": metric,
+            "value": value,
+            "severity": severity,
+            "timestamp": alert.timestamp.isoformat()
+        })
+    )
+
     return alert
 
 

@@ -10,7 +10,7 @@ async def websocket_endpoint(websocket: WebSocket):
 
     try:
         while True:
-            await websocket.receive_text()
+            await websocket.receive()
 
     except:
         manager.disconnect(websocket)
