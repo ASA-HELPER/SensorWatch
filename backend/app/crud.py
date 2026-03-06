@@ -81,7 +81,8 @@ def create_alert(db: Session, sensor_id: int, metric: str, value: float,severity
             "metric": metric,
             "value": value,
             "severity": severity,
-            "timestamp": alert.timestamp.isoformat()
+            "timestamp": alert.timestamp.isoformat(),
+            "id": alert.id
         })
     )
 

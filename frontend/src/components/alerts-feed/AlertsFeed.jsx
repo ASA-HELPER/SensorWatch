@@ -47,7 +47,11 @@ function AlertsFeed({ alerts }) {
               </tr>
             ))
           ) : (
-            <td>No Alerts Available</td>
+            <tr>
+              <td colSpan="5" style={{ textAlign: "center", padding: "10px" }}>
+                No Alerts Available
+              </td>
+            </tr>
           )}
         </tbody>
       </table>
